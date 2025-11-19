@@ -206,8 +206,30 @@
             </div>
             <h4 id="help">To help with your itinarary and booking hassles our friends at wonderplan.ai have created a query to help you!</h4>
             <div class="iframe-container">
-              <iframe width="600" height="400" style="overflow: hidden; position: relative; top: -100px;" id="myIframe" src="https://wonderplan.ai/v2/trip-planner" width="100%" height="600" frameborder="0"></iframe>
-          </div>
+              <div style="display:flex;align-items:flex-start;gap:12px;">
+                <iframe id="myIframe" src="/proxy/v2/trip-planner" style="flex:1;min-height:400px;overflow:hidden;border:0;position:relative;top:-100px;" width="100%" height="600" frameborder="0"></iframe>
+                <div style="max-width:220px;display:flex;flex-direction:column;gap:8px;align-items:stretch;">
+                    <button id="openPlannerBtn" class="thq-button-filled" style="white-space:normal;">Open Trip Planner (new tab via proxy)</button>
+                    <button id="openPlannerTopBtn" class="thq-button-outline" style="white-space:normal;">Open as Top-Level (via proxy, recommended)</button>
+                  <small style="color:#333;line-height:1.2">If the planner requires login, open it in a new tab (recommended). If login still fails, enable third‑party cookies for <code>wonderplan.ai</code> in your browser settings or see troubleshooting below.</small>
+                </div>
+              </div>
+            </div>
+            <script>
+              (function(){
+                function safeOpen(url, target){
+                  try{
+                    window.open(url, target === '_top' ? '_top' : '_blank', 'noopener');
+                  }catch(e){
+                    window.location.href = url;
+                  }
+                }
+                var openBtn = document.getElementById('openPlannerBtn');
+                var openTopBtn = document.getElementById('openPlannerTopBtn');
+                if(openBtn) openBtn.addEventListener('click', function(){ safeOpen('/proxy/v2/trip-planner','_blank'); });
+                if(openTopBtn) openTopBtn.addEventListener('click', function(){ safeOpen('/proxy/v2/trip-planner','_top'); });
+              })();
+            </script>
           <h4 id="boring">Images tell 1000 stories but the memories are what's important, <br> with TripTailor AI the memories will be endless  and the boring task of figurig out where to go will never be boring again! </h4>
             <div class="hero-content2">
               <div
